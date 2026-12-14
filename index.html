@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GrowthPilot</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--side:#0f2b38;--acc:#14a89a;--acc2:#0e8c80;--bg:#f2f6f8;--card:#fff;--txt:#1d2b36;--mut:#6b7c88;--line:#e3ebef}
+body{font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;font-size:14px}
+.hidden{display:none!important}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-bottom:12px;background:#fff;color:var(--txt)}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:4px;font-weight:600}
+button{font:inherit;cursor:pointer;border:none;border-radius:8px;padding:9px 16px;font-size:13px;transition:.2s}
+.btn{background:var(--acc);color:#fff;width:100%;padding:11px;font-weight:600}
+.btn:hover{background:var(--acc2)}
+.btn-sm{background:var(--acc);color:#fff}
+.btn-sm:hover{background:var(--acc2)}
+.btn-ghost{background:#eef4f6;color:var(--txt)}
+.btn-ghost:hover{background:#dfe9ee}
+.btn-del{background:#fde8e8;color:#c53030}
+.link{color:var(--acc);background:none;padding:0;font-size:12px}
+.badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:600}
+.card{background:var(--card);border-radius:12px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.card h3{font-size:14px;margin-bottom:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:16px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp{justify-content:space-between}
+h1.pt{font-size:22px;margin-bottom:4px}
+.pd{color:var(--mut);font-size:13px;margin-bottom:20px}
+.up{color:#16a34a;font-size:12px;font-weight:600}
+.stat .ic{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:#e6f7f5;color:var(--acc);font-size:16px;margin-bottom:12px}
+.stat .v{font-size:26px;font-weight:700;margin:4px 0}
+.stat .l{color:var(--mut);font-size:12px}
+/* login */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.lbox{display:flex;width:min(900px,100%);min-height:480px;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.12);background:#fff}
+.lbrand{flex:1;background:linear-gradient(160deg,#0f2b38,#124a52);color:#fff;padding:40px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.lbrand h1{font-size:30px}
+.lbrand p{opacity:.8;margin-top:10px}
+.lform{flex:1;padding:40px;display:flex;flex-direction:column;justify-content:center}
+.lform h2{margin-bottom:4px}
+.sub{color:var(--mut);font-size:13px;margin-bottom:20px}
+.or{text-align:center;color:var(--mut);font-size:12px;margin:14px 0}
+.soc{display:flex;gap:10px}
+.soc button{flex:1;background:#fff;border:1px solid var(--line);color:var(--txt)}
+/* app shell */
+#app{display:flex;min-height:100vh}
+.side{width:220px;background:var(--side);color:#c9d6dc;padding:20px 12px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.logo{color:#fff;font-weight:700;font-size:17px;padding:0 10px 22px}
+.logo span{color:var(--acc)}
+.nav{padding:10px 12px;border-radius:8px;cursor:pointer;margin-bottom:4px;font-size:13.5px}
+.nav:hover{background:rgba(255,255,255,.06)}
+.nav.active{background:var(--acc);color:#fff}
+.nsec{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#5f7d88;padding:16px 12px 6px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;height:100vh;overflow-y:auto}
+.top{display:flex;align-items:center;gap:14px;padding:14px 28px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top input{margin:0;max-width:380px;background:var(--bg);border-color:transparent}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin-left:auto;cursor:pointer}
+.bell{cursor:pointer;font-size:17px}
+.content{padding:26px 28px}
+.screen{animation:fi .3s}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);font-size:13px}
+th{color:var(--mut);font-weight:600;font-size:12px}
+.acts span{cursor:pointer;margin-right:10px}
+.donut{width:150px;height:150px;border-radius:50%;position:relative;margin:auto}
+.donut div{position:absolute;inset:32%;background:#fff;border-radius:50%}
+.leg{font-size:12px;margin-top:14px}
+.leg div{display:flex;justify-content:space-between;margin-bottom:6px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}
+.ring{width:170px;height:170px;border-radius:50%;margin:10px auto;position:relative;display:flex;align-items:center;justify-content:center}
+.ring div{width:132px;height:132px;background:#fff;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font-size:30px}
+.ring small{color:var(--mut)}
+.fac{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.msg{white-space:pre-wrap;background:#f7fafb;border:1px solid var(--line);border-radius:10px;padding:16px;font-size:13.5px;line-height:1.6;min-height:200px}
+.promo{background:linear-gradient(135deg,#0f2b38,#14a89a);color:#fff;border-radius:12px;padding:30px;margin-bottom:12px}
+.promo h2{font-size:24px;line-height:1.25}
+.promo p{opacity:.85;margin-top:8px}
+.tags{color:var(--mut);font-size:13px;margin-top:10px}
+.tabs{display:flex;gap:4px;background:#0f2b38;border-radius:8px 8px 0 0;padding:6px 6px 0}
+.tabs span{padding:8px 14px;color:#9fb6bf;cursor:pointer;font-size:13px;border-radius:6px 6px 0 0}
+.tabs span.on{background:#1c3d4b;color:#fff}
+pre.code{background:#0b1f28;color:#c7f0e8;padding:18px;border-radius:0 0 8px 8px;font-size:13px;line-height:1.6;overflow:auto;font-family:Consolas,monospace}
+.k{color:#7dd3fc}.s{color:#86efac}.n{color:#fcd34d}
+.tech{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tech .card{text-align:center;padding:34px 14px;cursor:pointer;transition:.2s}
+.tech .card:hover{transform:translateY(-3px)}
+.tic{font-size:40px;font-weight:800;margin-bottom:10px}
+.modal{position:fixed;inset:0;background:rgba(15,43,56,.45);display:flex;align-items:center;justify-content:center;z-index:50}
+.mbox{background:#fff;border-radius:12px;padding:24px;width:min(420px,92%)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:#0f2b38;color:#fff;padding:12px 18px;border-radius:8px;transition:.3s;z-index:99;font-size:13px}
+#toast.show{transform:translateX(-50%) translateY(0)}
+.split{display:grid;grid-template-columns:200px 1fr;gap:0}
+.split .sl{background:#fff;border-radius:12px 0 0 12px;padding:14px 8px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.split .sl div{padding:10px 12px;border-radius:6px;cursor:pointer;font-size:13px;margin-bottom:4px}
+.split .sl div.on{background:#e6f7f5;color:var(--acc2);font-weight:600}
+.split .sp2{background:#fff;border-radius:0 12px 12px 0;padding:22px;border-left:1px solid var(--line)}
+@media(max-width:900px){.side{display:none}.grid4,.grid2,.tech{grid-template-columns:1fr}.lbox{flex-direction:column}.split{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- 1. LOGIN -->
+<div id="login">
+  <div class="lbox">
+    <div class="lbrand"><div style="font-size:44px">🚀</div><h1>GrowthPilot</h1>
+      <p>AI-Powered Business Growth &amp; Marketing Automation Platform</p>
+      <p style="font-size:13px;margin-top:20px">Smarter Leads. Bigger Growth.</p></div>
+    <div class="lform">
+      <h2>Welcome Back!</h2><div class="sub">Sign in to your account</div>
+      <input id="em" placeholder="Email Address" value="kedar@gmail.com">
+      <input type="password" placeholder="Password" value="password">
+      <div class="row sp" style="margin-bottom:14px;font-size:12px;color:var(--mut)"><label style="margin:0"><input type="checkbox" style="width:auto;margin:0"> Remember me</label><button class="link" onclick="toast('Reset link sent to your email')">Forgot password?</button></div>
+      <button class="btn" onclick="login()">Sign In</button>
+      <div class="or">or continue with</div>
+      <div class="soc"><button onclick="toast('Google sign-in (demo)')">Google</button><button onclick="toast('GitHub sign-in (demo)')">GitHub</button></div>
+      <div class="or">Don't have an account? <button class="link" onclick="toast('Sign-up (demo)')">Sign Up</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- APP SHELL -->
+<div id="app" class="hidden">
+  <aside class="side">
+    <div class="logo">🚀 Growth<span>Pilot</span></div>
+    <div class="nav" data-nav="dashboard" onclick="show('dashboard')">Dashboard</div>
+    <div class="nav" data-nav="leads" onclick="show('leads')">Leads</div>
+    <div class="nav" data-nav="scoring" onclick="show('scoring')">AI Lead Scoring</div>
+    <div class="nav" data-nav="followup" onclick="show('followup')">Follow-ups</div>
+    <div class="nav" data-nav="marketing" onclick="show('marketing')">Marketing</div>
+    <div class="nav" data-nav="analytics" onclick="show('analytics')">Analytics</div>
+    <div class="nav" data-nav="settings" onclick="show('settings')">Settings</div>
+    <div class="nsec">Showcase</div>
+    <div class="nav" data-nav="api" onclick="show('api')">API Response</div>
+    <div class="nav" data-nav="tech" onclick="show('tech')">Technology Stack</div>
+    <div style="margin-top:auto"><div class="nav" onclick="logout()">Logout</div></div>
+  </aside>
+
+  <div class="main">
+    <div class="top">
+      <input id="gsearch" placeholder="Search anything..." onkeydown="if(event.key==='Enter'){$('#lsearch').value=this.value;show('leads');applyLeads()}">
+      <span class="bell" onclick="toast('No new notifications')">🔔</span>
+      <div class="avatar" onclick="show('settings')">K</div>
+    </div>
+    <div class="content">
+
+      <!-- 2. DASHBOARD -->
+      <section class="screen" id="dashboard">
+        <h1 class="pt">Dashboard</h1><div class="pd">Your business at a glance</div>
+        <div class="grid4" id="dstats"></div>
+        <div class="grid2">
+          <div class="card"><h3>Monthly Leads &amp; Conversions</h3><div id="dline"></div></div>
+          <div class="card"><h3>Lead Distribution</h3><div id="ddon"></div></div>
+        </div>
+      </section>
+
+      <!-- 3. LEAD MANAGEMENT -->
+      <section class="screen hidden" id="leads">
+        <div class="row sp" style="margin-bottom:18px"><div><h1 class="pt">Leads</h1><div class="pd" style="margin:0">Manage your customer leads</div></div>
+          <button class="btn-sm" style="padding:10px 16px" onclick="$('#modal').classList.remove('hidden')">+ Add New Lead</button></div>
+        <div class="card">
+          <div class="row" style="margin-bottom:12px">
+            <input id="lsearch" placeholder="Search by name, email or company..." oninput="applyLeads()" style="max-width:360px;margin:0">
+            <select id="lstatus" onchange="applyLeads()" style="max-width:180px;margin:0"><option value="">All Status</option><option>Hot</option><option>Warm</option><option>Cold</option><option>New</option><option>Contacted</option></select>
+          </div>
+          <table><thead><tr><th>Name</th><th>Email</th><th>Company</th><th>Lead Score</th><th>Status</th><th>Action</th></tr></thead><tbody id="ltb"></tbody></table>
+        </div>
+      </section>
+
+      <!-- 4. AI LEAD SCORING -->
+      <section class="screen hidden" id="scoring">
+        <h1 class="pt">AI Lead Scoring</h1><div class="pd">Predict which leads are more likely to convert</div>
+        <div class="grid2" style="margin-top:0;grid-template-columns:1fr 1.2fr">
+          <div class="card"><label>Select Lead</label><select id="scoreSel"></select>
+            <button class="btn" onclick="getScore()">Get Score</button>
+            <div style="text-align:center;margin-top:24px"><div class="ring" id="ring"><div><b id="sval">--</b><small>/100</small></div></div><div id="slab" style="font-weight:700"></div></div></div>
+          <div class="card"><h3>Prediction Details</h3>
+            <div class="fac"><span>Conversion Probability</span><b id="sprob">--</b></div>
+            <div class="fac"><span>Lead Category</span><b id="scat">--</b></div>
+            <h3 style="margin-top:18px">Key Factors</h3><div id="sfac" style="color:var(--mut);font-size:13px">Select a lead and click Get Score.</div></div>
+        </div>
+      </section>
+
+      <!-- 5. FOLLOW-UP ASSISTANT -->
+      <section class="screen hidden" id="followup">
+        <h1 class="pt">Automated Follow-up Assistant</h1><div class="pd">Generate personalized follow-up messages</div>
+        <div class="grid2" style="margin-top:0;grid-template-columns:1fr 1.5fr">
+          <div class="card"><label>Select Lead</label><select id="fuSel"></select>
+            <label>Message Tone</label><select id="fuTone"><option>Professional</option><option>Friendly</option><option>Urgent</option></select>
+            <button class="btn" onclick="genFollow()">✨ Generate Message</button></div>
+          <div class="card"><h3>Generated Message</h3><div class="msg" id="fuOut">Click "Generate Message" to draft a follow-up.</div>
+            <div class="row" style="margin-top:14px"><button class="btn-ghost" onclick="copyText($('#fuOut').textContent)">📋 Copy Message</button><button class="btn-ghost" onclick="toast('Reminder set for tomorrow 10:00 AM')">⏰ Set Reminder</button></div></div>
+        </div>
+      </section>
+
+      <!-- 6. AI MARKETING ASSISTANT -->
+      <section class="screen hidden" id="marketing">
+        <h1 class="pt">AI Marketing Assistant</h1><div class="pd">Create engaging marketing content with AI</div>
+        <div class="grid2" style="margin-top:0;grid-template-columns:1fr 1.5fr">
+          <div class="card"><label>Business Name</label><input id="mBiz" value="GrowthPilot">
+            <label>Product / Service</label><input id="mProd" value="Marketing Automation">
+            <label>Platform</label><select id="mPlat"><option>Instagram</option><option>LinkedIn</option><option>Facebook</option><option>X (Twitter)</option></select>
+            <label>Topic</label><input id="mTopic" value="Grow Your Business">
+            <button class="btn" onclick="genMarketing()">Generate Content</button></div>
+          <div class="card"><h3>Generated Content</h3>
+            <div class="promo" id="mPrev"></div>
+            <div class="row sp"><div class="tags" id="mTags"></div><button class="btn-ghost" onclick="copyText($('#mTags').textContent)">📋 Copy</button></div></div>
+        </div>
+      </section>
+
+      <!-- 7. BUSINESS ANALYTICS -->
+      <section class="screen hidden" id="analytics">
+        <div class="row sp" style="margin-bottom:18px"><div><h1 class="pt">Analytics Dashboard</h1><div class="pd" style="margin:0">Track your performance and growth</div></div>
+          <select style="width:auto;margin:0" onchange="toast('Showing: '+this.value)"><option>This Month</option><option>Last 30 Days</option><option>This Year</option></select></div>
+        <div class="grid4" id="astats"></div>
+        <div class="grid2"><div class="card"><h3>Lead Status Distribution</h3><div id="adon"></div></div>
+          <div class="card"><h3>Monthly Performance</h3><div id="abar"></div></div></div>
+      </section>
+
+      <!-- 8. SETTINGS -->
+      <section class="screen hidden" id="settings">
+        <h1 class="pt">Settings</h1><div class="pd">Manage your account and preferences</div>
+        <div class="split card" style="padding:0;overflow:hidden">
+          <div class="sl" id="sTabs"></div>
+          <div class="sp2" id="sBody"></div>
+        </div>
+      </section>
+
+      <!-- 9. API RESPONSE -->
+      <section class="screen hidden" id="api">
+        <h1 class="pt">API Response (Backend)</h1><div class="pd">Live response from the lead creation endpoint</div>
+        <div class="card" style="padding:0;overflow:hidden">
+          <div class="tabs"><span class="on" onclick="apiTab(this,0)">Response</span><span onclick="apiTab(this,1)">Headers</span><span onclick="apiTab(this,2)">cURL</span></div>
+          <pre class="code" id="apiOut"></pre>
+        </div>
+        <div class="row" style="margin-top:14px"><span class="badge" style="background:#d1fae5;color:#047857">✓ API Working Perfectly!</span></div>
+      </section>
+
+      <!-- 10. TECH STACK -->
+      <section class="screen hidden" id="tech">
+        <h1 class="pt">Technology Stack</h1><div class="pd">The tools that power GrowthPilot</div>
+        <div class="tech" id="techGrid"></div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- Add lead modal -->
+<div class="modal hidden" id="modal" onclick="if(event.target===this)this.classList.add('hidden')">
+  <div class="mbox"><h3 style="margin-bottom:14px">Add New Lead</h3>
+    <label>Name</label><input id="nName" placeholder="Full name">
+    <label>Email</label><input id="nEmail" placeholder="name@company.com">
+    <label>Company</label><input id="nCo" placeholder="Company">
+    <div class="row" style="justify-content:flex-end"><button class="btn-ghost" onclick="$('#modal').classList.add('hidden')">Cancel</button><button class="btn-sm" onclick="addLead()">Save Lead</button></div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+let leads=[
+ {name:'Rahul Sharma',email:'rahul@techcorp.com',company:'TechCorp',score:92,status:'Hot'},
+ {name:'Priya Mehta',email:'priya@innovate.com',company:'Innovate Ltd',score:85,status:'Warm'},
+ {name:'Aman Gupta',email:'aman@startup.com',company:'StartupX',score:72,status:'Cold'},
+ {name:'Sneha Patil',email:'sneha@digital.com',company:'Digital Hub',score:67,status:'New'},
+ {name:'Rohit Verma',email:'rohit@business.com',company:'Business Pro',score:64,status:'Contacted'}
+];
+const COL={Hot:['#fde2e2','#c53030'],Warm:['#fef3c7','#b45309'],Cold:['#dbeafe','#1d4ed8'],New:['#eef0f2','#4b5563'],Contacted:['#d1fae5','#047857']};
+const badge=s=>`<span class="badge" style="background:${COL[s][0]};color:${COL[s][1]}">${s}</span>`;
+const DON=[['New',35,'#2563eb'],['Contacted',30,'#14b8a6'],['Qualified',20,'#f59e0b'],['Converted',15,'#22c55e']];
+const MON=['Jul','Aug','Sep','Oct','Nov','Dec'], LD=[120,100,140,135,170,160], CV=[60,50,72,66,92,80];
+const STAT=[['👥','Total Leads','247','↑ 12%'],['✔','Converted','68','↑ 18%'],['％','Conversion Rate','27.5%','↑ 2.1%'],['★','Avg Lead Score','78','↑ 6%']];
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2200)}
+function copyText(t){navigator.clipboard?.writeText(t).then(()=>toast('Copied to clipboard'),()=>toast('Copy not available here'))}
+function login(){$('#login').classList.add('hidden');$('#app').classList.remove('hidden');show('dashboard')}
+function logout(){$('#app').classList.add('hidden');$('#login').classList.remove('hidden')}
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('hidden',s.id!==id));
+  document.querySelectorAll('[data-nav]').forEach(n=>n.classList.toggle('active',n.dataset.nav===id));
+  ({dashboard:renderDash,leads:applyLeads,scoring:initScoring,followup:initFollow,marketing:genMarketing,analytics:renderAnalytics,settings:()=>settingsTab(0),api:()=>apiTab(null,0),tech:renderTech})[id]();
+  $('.main').scrollTop=0;
+}
+function statCards(){return STAT.map(([i,l,v,d])=>`<div class="card stat"><div class="ic">${i}</div><div class="l">${l}</div><div class="v">${v}</div><div class="up">${d}</div></div>`).join('')}
+function lineSVG(){
+  const x=i=>40+i*(460/5), y=v=>170-v/200*150;
+  const pts=a=>a.map((v,i)=>x(i)+','+y(v)).join(' ');
+  return `<svg viewBox="0 0 520 200" width="100%">${[0,50,100,150,200].map(v=>`<line x1="40" x2="500" y1="${y(v)}" y2="${y(v)}" stroke="#e8eef1"/><text x="6" y="${y(v)+4}" font-size="11" fill="#6b7c88">${v}</text>`).join('')}${MON.map((t,i)=>`<text x="${x(i)}" y="192" font-size="11" fill="#6b7c88" text-anchor="middle">${t}</text>`).join('')}<polyline points="${pts(LD)}" fill="none" stroke="#2563eb" stroke-width="2.5"/><polyline points="${pts(CV)}" fill="none" stroke="#14b8a6" stroke-width="2.5"/></svg><div class="row" style="font-size:12px;color:var(--mut);justify-content:center;gap:16px"><span><i class="dot" style="background:#2563eb"></i>Leads</span><span><i class="dot" style="background:#14b8a6"></i>Conversions</span></div>`;
+}
+function barSVG(){
+  const y=v=>170-v/200*150;
+  return `<svg viewBox="0 0 520 200" width="100%">${[0,50,100,150,200].map(v=>`<line x1="30" x2="510" y1="${y(v)}" y2="${y(v)}" stroke="#e8eef1"/><text x="4" y="${y(v)+4}" font-size="11" fill="#6b7c88">${v}</text>`).join('')}${MON.map((t,i)=>{const cx=52+i*76;return `<rect x="${cx}" y="${y(LD[i])}" width="22" height="${170-y(LD[i])}" fill="#2563eb" rx="3"/><rect x="${cx+26}" y="${y(CV[i])}" width="22" height="${170-y(CV[i])}" fill="#14b8a6" rx="3"/><text x="${cx+24}" y="192" font-size="11" fill="#6b7c88" text-anchor="middle">${t}</text>`}).join('')}</svg>`;
+}
+function donut(){
+  let a=0;const g=DON.map(([n,v,c])=>{const s=a;a+=v;return `${c} ${s}% ${a}%`}).join(',');
+  return `<div class="donut" style="background:conic-gradient(${g})"><div></div></div><div class="leg" style="max-width:220px;margin:14px auto 0">${DON.map(([n,v,c])=>`<div><span><i class="dot" style="background:${c}"></i>${n}</span><b>${v}%</b></div>`).join('')}</div>`;
+}
+function renderDash(){$('#dstats').innerHTML=statCards();$('#dline').innerHTML=lineSVG();$('#ddon').innerHTML=donut()}
+function renderAnalytics(){$('#astats').innerHTML=statCards();$('#adon').innerHTML=donut();$('#abar').innerHTML=barSVG()}
+
+function applyLeads(){
+  const q=$('#lsearch').value.toLowerCase(),st=$('#lstatus').value;
+  const rows=leads.map((l,i)=>({...l,i})).filter(l=>(!st||l.status===st)&&[l.name,l.email,l.company].join(' ').toLowerCase().includes(q));
+  $('#ltb').innerHTML=rows.length?rows.map(l=>`<tr><td><b>${l.name}</b></td><td>${l.email}</td><td>${l.company}</td><td><b>${l.score}</b></td><td>${badge(l.status)}</td><td class="acts"><span title="View" onclick="toast('Viewing ${l.name}')">👁</span><span title="Edit" onclick="toast('Edit ${l.name} (demo)')">✏️</span><span title="Delete" onclick="delLead(${l.i})">🗑</span></td></tr>`).join(''):`<tr><td colspan="6" style="color:var(--mut);text-align:center;padding:24px">No leads match your search.</td></tr>`;
+  fillSelects();
+}
+function delLead(i){const n=leads[i].name;leads.splice(i,1);applyLeads();toast(n+' removed')}
+function addLead(){
+  const n=$('#nName').value.trim(),e=$('#nEmail').value.trim(),c=$('#nCo').value.trim();
+  if(!n||!e){toast('Name and email are required');return}
+  const score=Math.floor(50+Math.random()*45);
+  leads.unshift({name:n,email:e,company:c||'—',score,status:score>=85?'Hot':score>=70?'Warm':'Cold'});
+  ['#nName','#nEmail','#nCo'].forEach(s=>$(s).value='');
+  $('#modal').classList.add('hidden');applyLeads();toast('Lead created successfully');
+}
+function fillSelects(){
+  const o=leads.map((l,i)=>`<option value="${i}">${l.name} (${l.email})</option>`).join('');
+  ['#scoreSel','#fuSel'].forEach(s=>{const v=$(s).value;$(s).innerHTML=o;if(v&&leads[v])$(s).value=v});
+}
+function initScoring(){fillSelects();}
+function getScore(){
+  const l=leads[$('#scoreSel').value];if(!l)return;
+  const target=l.score, prob=Math.min(99,(target*1.02)).toFixed(1);
+  const cat=target>=85?'Hot Lead':target>=70?'Warm Lead':'Cold Lead';
+  const col=target>=85?'#c53030':target>=70?'#b45309':'#1d4ed8';
+  $('#scat').innerHTML=`<span style="color:${col}">${cat}</span>`;
+  $('#sprob').textContent=prob+'%';
+  $('#sfac').innerHTML=['High Budget','Multiple Website Visits','High Engagement'].slice(0,target>=70?3:1).map(f=>`<div style="padding:4px 0">✔ ${f}</div>`).join('')||'';
+  let v=0;const t=setInterval(()=>{v+=Math.ceil(target/30);if(v>=target){v=target;clearInterval(t)}
+    $('#sval').textContent=v;$('#ring').style.background=`conic-gradient(var(--acc) ${v}%,#e5eef1 0)`;
+  },30);
+  $('#slab').innerHTML=`<span style="color:${col}">🔥 ${cat}</span>`;
+}
+const TONE={
+  Professional:(f,c)=>`Subject: Let's Grow Together!\n\nHi ${f},\n\nThank you for your interest in our services. We would love to discuss how GrowthPilot can help ${c} achieve its goals.\n\nWould you be available for a 20-minute call this week?\n\nBest regards,\nGrowthPilot Team`,
+  Friendly:(f,c)=>`Subject: Quick hello from GrowthPilot 👋\n\nHey ${f}!\n\nHope your week is going well. We'd love to help ${c} get more out of its marketing. Got a few minutes to chat?\n\nCheers,\nGrowthPilot Team`,
+  Urgent:(f,c)=>`Subject: Time-sensitive: ${c} growth plan\n\nHi ${f},\n\nOur Q1 onboarding slots are filling fast. Let's lock in a time this week so ${c} can start generating qualified leads sooner.\n\nReply today to secure your spot.\n\nGrowthPilot Team`
+};
+function initFollow(){fillSelects();if($('#fuOut').textContent.startsWith('Click'))genFollow()}
+function genFollow(){
+  const l=leads[$('#fuSel').value];if(!l)return;
+  $('#fuOut').textContent=TONE[$('#fuTone').value](l.name.split(' ')[0],l.company);
+}
+function genMarketing(){
+  const biz=$('#mBiz').value||'GrowthPilot',prod=$('#mProd').value,plat=$('#mPlat').value,topic=$('#mTopic').value;
+  $('#mPrev').innerHTML=`<div style="font-size:12px;opacity:.8">${plat}</div><h2 style="margin-top:10px">🚀 ${topic} with ${biz}</h2><p>${prod}: smarter marketing. Bigger results.</p><button class="btn-ghost" style="margin-top:18px;background:#fff;color:var(--txt)" onclick="toast('Post scheduled (demo)')">Get Started Today →</button>`;
+  $('#mTags').textContent=`#${biz.replace(/\s+/g,'')} #Marketing #AI #BusinessGrowth`;
+}
+const SETS=['Profile','Integrations','Notifications','API Keys'];
+function settingsTab(i){
+  $('#sTabs').innerHTML=SETS.map((s,j)=>`<div class="${j===i?'on':''}" onclick="settingsTab(${j})">${s}</div>`).join('');
+  $('#sBody').innerHTML=[
+    `<h3>Profile Settings</h3><div class="row" style="margin:16px 0"><div class="avatar" style="position:static;width:64px;height:64px;font-size:24px;margin:0">K</div><div style="color:var(--mut);font-size:12px">Profile photo</div></div>
+     <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px"><div><label>Name</label><input id="pName" value="Kedar Kekare"></div><div><label>Email</label><input value="kedar@gmail.com"></div></div>
+     <button class="btn" style="width:auto;padding:10px 40px;margin-top:6px" onclick="toast('Profile updated')">Update Profile</button>`,
+    `<h3>Integrations</h3><p style="color:var(--mut);margin:12px 0">Connect your tools.</p><div class="row"><button class="btn-ghost" onclick="toast('Gmail connected (demo)')">Connect Gmail</button><button class="btn-ghost" onclick="toast('Slack connected (demo)')">Connect Slack</button></div>`,
+    `<h3>Notifications</h3><p style="color:var(--mut);margin:12px 0">Choose what you hear about.</p><label style="font-weight:400;color:var(--txt)"><input type="checkbox" checked style="width:auto"> New hot leads</label><label style="font-weight:400;color:var(--txt)"><input type="checkbox" checked style="width:auto"> Follow-up reminders</label>`,
+    `<h3>API Keys</h3><p style="color:var(--mut);margin:12px 0">Keep these secret.</p><input value="gp_live_•••••••••••••2f9a" readonly><button class="btn-ghost" onclick="toast('New key generated (demo)')">Generate New Key</button>`
+  ][i];
+}
+const APIS=[
+`<span>{</span>
+    <span class="k">"status"</span>: <span class="s">"success"</span>,
+    <span class="k">"message"</span>: <span class="s">"Lead created successfully"</span>,
+    <span class="k">"data"</span>: {
+        <span class="k">"_id"</span>: <span class="s">"68f12e4a..."</span>,
+        <span class="k">"name"</span>: <span class="s">"Rahul Sharma"</span>,
+        <span class="k">"leadScore"</span>: <span class="n">92</span>,
+        <span class="k">"status"</span>: <span class="s">"Hot"</span>
+    }
+}`,
+`Content-Type: application/json
+X-Powered-By: Express
+Cache-Control: no-store
+Status: 201 Created`,
+`curl -X POST https://api.growthpilot.app/leads \\
+  -H "Content-Type: application/json" \\
+  -d '{"name":"Rahul Sharma","email":"rahul@techcorp.com"}'`];
+function apiTab(el,i){
+  if(el)document.querySelectorAll('.tabs span').forEach(s=>s.classList.toggle('on',s===el));
+  $('#apiOut').innerHTML=APIS[i];
+}
+const TECH=[['⚛','React.js','#61dafb'],['⬢','Node.js + Express','#68a063'],['🍃','MongoDB','#3fa037'],['G','Gemini API','#4285f4'],['🐍','Python + Scikit-learn','#f7b93e'],['📊','Chart.js','#ff6384']];
+function renderTech(){$('#techGrid').innerHTML=TECH.map(([i,n,c])=>`<div class="card" onclick="toast('${n}')"><div class="tic" style="color:${c}">${i}</div><b>${n}</b></div>`).join('')}
+
+// init
+renderDash();renderAnalytics();fillSelects();applyLeads();settingsTab(0);apiTab(null,0);renderTech();genMarketing();
+</script>
+</body>
+</html>
